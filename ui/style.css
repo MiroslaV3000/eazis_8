@@ -1,0 +1,203 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { height: 100%; }
+body { 
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; 
+    overflow: hidden;
+    background: #000;
+}
+
+.background { position: fixed; inset: 0; z-index: -2; }
+.gradient-bg {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 35%, #f093fb 70%, #f5576c 100%);
+    opacity: 0.95;
+}
+.wave, .wave2 {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 300%;
+    height: 400px;
+    background: linear-gradient(180deg, transparent, rgba(255,255,255,0.08));
+    animation: wave 15s linear infinite;
+}
+.wave2 { animation: wave 22s linear infinite reverse; opacity: 0.5; }
+
+@keyframes wave {
+    0% { transform: translateX(0) translateY(0); }
+    50% { transform: translateX(-25%) translateY(-40px); }
+    100% { transform: translateX(-50%) translateY(0); }
+}
+
+.container {
+    position: relative;
+    z-index: 10;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    color: white;
+}
+
+header h1 {
+    font-size: 5rem;
+    font-weight: 700;
+    letter-spacing: -3px;
+    background: linear-gradient(90deg, #fff, #f0f8ff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    margin-bottom: 8px;
+}
+.subtitle {
+    font-size: 1.4rem;
+    opacity: 0.88;
+    font-weight: 300;
+    margin-bottom: 50px;
+}
+
+.controls {
+    display: flex;
+    gap: 32px;
+    margin-bottom: 60px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.switch-group {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: rgba(255,255,255,0.12);
+    padding: 12px 20px;
+    border-radius: 50px;
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+.label { font-weight: 500; opacity: 0.9; }
+
+.chip {
+    padding: 11px 26px;
+    border: none;
+    border-radius: 30px;
+    background: rgba(255,255,255,0.15);
+    color: white;
+    font-size: 1.02rem;
+    cursor: pointer;
+    transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    backdrop-filter: blur(10px);
+}
+.chip.active, .chip:hover {
+    background: white;
+    color: #764ba2;
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.3);
+}
+
+.mic-container { position: relative; margin: 40px 0; }
+
+.mic-circle {
+    width: 190px;
+    height: 190px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.22);
+    border: none;
+    cursor: pointer;
+    position: relative;
+    backdrop-filter: blur(20px);
+    box-shadow: 0 25px 50px rgba(0,0,0,0.35);
+    transition: all 0.5s ease;
+    animation: float 6s ease-in-out infinite;
+}
+
+.mic-circle:hover { transform: scale(1.1) translateY(-10px); }
+.mic-circle.recording {
+    background: #ff3b30;
+    animation: recordingPulse 1.8s infinite, float 6s ease-in-out infinite;
+}
+
+@keyframes recordingPulse {
+    0% { box-shadow: 0 0 0 0 rgba(255,59,48,0.7); }
+    70% { box-shadow: 0 0 0 50px rgba(255,59,48,0); }
+    100% { box-shadow: 0 0 0 0 rgba(255,59,48,0); }
+}
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-25px); }
+}
+
+.mic-inner {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 90px;
+    background: rgba(255,255,255,0.15);
+}
+
+.ripple {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.4);
+    transform: scale(0.8);
+    opacity: 0;
+    animation: ripple 2.5s infinite;
+}
+.ripple:nth-child(3) { animation-delay: 0.8s; }
+
+@keyframes ripple {
+    0% { transform: scale(0.8); opacity: 0.6; }
+    100% { transform: scale(2.4); opacity: 0; }
+}
+
+.status {
+    font-size: 1.6rem;
+    margin: 35px 0;
+    min-height: 50px;
+    font-weight: 400;
+    opacity: 0.95;
+}
+
+.chat-bubbles {
+    width: 92%;
+    max-width: 760px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    margin-top: 30px;
+}
+
+.bubble {
+    padding: 20px 32px;
+    border-radius: 28px;
+    max-width: 82%;
+    font-size: 1.3rem;
+    line-height: 1.6;
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeInUp 0.7s ease forwards;
+    backdrop-filter: blur(15px);
+}
+
+.bubble.user {
+    align-self: flex-end;
+    background: rgba(255,255,255,0.22);
+    border-bottom-right-radius: 8px;
+}
+
+.bubble.assistant {
+    align-self: flex-start;
+    background: rgba(255,255,255,0.18);
+    border-bottom-left-radius: 8px;
+}
+
+@keyframes fadeInUp {
+    to { opacity: 1; transform: translateY(0); }
+}

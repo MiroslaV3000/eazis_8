@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aura • Голосовой ИИ</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background">
+        <div class="gradient-bg"></div>
+        <div class="wave"></div>
+        <div class="wave wave2"></div>
+    </div>
+
+    <div class="container">
+        <header>
+            <h1>Aura</h1>
+            <p class="subtitle">Голосовой ИИ-помощник нового поколения</p>
+        </header>
+
+        <div class="controls">
+            <div class="switch-group">
+                <button id="lang-ru" class="chip active">Русский</button>
+                <button id="lang-en" class="chip">English</button>
+            </div>
+
+            <div class="switch-group">
+                <span class="label">Голос</span>
+                <button id="voice-female" class="chip active">Женский</button>
+                <button id="voice-male" class="chip">Мужской</button>
+            </div>
+        </div>
+
+        <div class="mic-container">
+            <button id="mic-btn" class="mic-circle">
+                <div class="mic-inner">
+                    <span id="mic-icon">microphone</span>
+                </div>
+                <div class="ripple"></div>
+                <div class="ripple"></div>
+            </button>
+        </div>
+
+        <div class="status" id="status">Нажмите и говорите</div>
+
+        <div class="chat-bubbles">
+            <div class="bubble user" id="user-bubble">
+                <span id="user-text">-</span>
+            </div>
+            <div class="bubble assistant" id="assistant-bubble">
+                <span id="assistant-text">Привет! Я Aura — твой голосовой помощник</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
